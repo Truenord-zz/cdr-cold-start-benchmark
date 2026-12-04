@@ -1,3 +1,4 @@
+#!/bin/bash
 # copys ptupcdr codebase into our codebase
 # run from root of repo: bash clone_external_code.sh
 set -e
