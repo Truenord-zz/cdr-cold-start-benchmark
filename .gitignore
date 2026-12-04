@@ -1,0 +1,13 @@
+data/
+results/
+checkpoints/
+external/*
+!external/README.md
+slurm-*.out
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+.DS_Store
+Thumbs.db
