@@ -19,11 +19,11 @@ def load_per_user_scores(paths_per_model, metric="NDCG@10", segment=None):
     for model_name, path in paths_per_model.items():
         df = pd.read_csv(path)
         
-        # segment
+        # segment logic
         if segment is not None:
             df = df[df["segment"] == segment]
             
-        # uid index 
+        # uid as index 
         df = df.set_index("uid")
         scores_dict[model_name] = df[metric]
 
@@ -35,7 +35,6 @@ def load_per_user_scores(paths_per_model, metric="NDCG@10", segment=None):
         print(f"{dropped_users} brugere blev sorteret fra, da de ikke testede alle modeller")
         
     return shared_scores
-
 
 def tukey_range_test(scores, alpha=0.05): # def 0.05 for h_0
     # cols become list of arrays for scipy
@@ -73,7 +72,7 @@ def tukey_range_test(scores, alpha=0.05): # def 0.05 for h_0
                 "mean_difference": mean_diff,
                 "lower": lower_bound,
                 "upper": upper_bound,
-                "p_value": p_val,
+                "p_value": p_val, # hmm tænke tænke
                 "significant": p_val < alpha # test, alpha is set as arg default is 0.05
             })
     return pd.DataFrame(rows)

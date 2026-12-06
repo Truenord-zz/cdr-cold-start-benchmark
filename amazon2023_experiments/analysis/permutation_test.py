@@ -1,11 +1,10 @@
 """
-shuffle test items to see if single domain actually can predict cold users especially since lightgcn got very nice scores(it learns pop).
+shuffle eksperiement, shuffle items i test set
 """
 import argparse
 import glob
 import os
 import sys
-
 import numpy as np
 import pandas as pd
 
@@ -17,7 +16,7 @@ from cdr.evaluation import evaluation_set, load_task
 
 number_of_shuffles = 5
 top_k = 10
-POSITION_DISCOUNTS = 1 / np.maximum(1, np.log2(np.arange(1, top_k + 1)))
+POSITION_DISCOUNTS = 1 / np.maximum(1, np.log2(np.arange(1, top_k + 1))) # eksperiement med discount 2 fra INDEN at jeg have ensrettet formel
 
 def ndcg_from_top_items(top_items, relevant_items):
     discounted_hits = 0.0
@@ -33,7 +32,6 @@ def segment_per_user(test):
     return dict(zip(users["uid"], users["segment"]))
 
 def shuffled_relevant_items(test, segments, seed):
-    # numpy rand
     generator = np.random.default_rng(seed)
     relevant_items_per_user = test["relevant_items_per_user"]
     shuffled_items_per_user = {}
@@ -47,7 +45,6 @@ def shuffled_relevant_items(test, segments, seed):
 
         for user_id, basket_index in zip(user_ids, new_order):
             basket = baskets[basket_index]
-            # ikke vis sete items
             seen_items = test["seen_items_per_user"].get(user_id, set())
             kept_items = basket - seen_items
             items_moved += len(basket)
@@ -65,7 +62,6 @@ def result_files(result_folder, task_name):
                 paths.append(path)
     return paths
 
-#måske lav en metode og træk ud i cdr pakken? todo
 def mean_ndcg_per_segment(top_items_per_user, relevant_items_per_user, segments):
     scores_per_segment = {}
     for user_id, relevant_items in relevant_items_per_user.items():
@@ -117,7 +113,7 @@ def run_task(data_name, task_name):
                 "real NDCG@10": real_mean,
                 "shuffled NDCG@10": np.mean(shuffled_values),
                 "shuffled sd": np.std(shuffled_values, ddof=1),
-                "shuffled share of real": np.mean(shuffled_values) / real_mean if real_mean > 0 else np.nan,
+                "shuffled share of real": np.mean(shuffled_values) / real_mean if real_mean > 0 else np.nan, # 0 i stedet for nan
             })
         print(f"{model_name} {domains} {seed} done")
 
