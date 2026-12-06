@@ -9,3 +9,6 @@ pyyaml==6.0.3
 colorlog==4.7.2
 colorama==0.4.4
 tensorboard==2.21.0
+matplotlib==3.10.9
+statsmodels==0.15.0
+ipykernel==7.3.0
