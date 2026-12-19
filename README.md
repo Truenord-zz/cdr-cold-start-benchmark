@@ -93,7 +93,6 @@ Tukey figures in Overleaf: `tukey_all.png` = `tukeyplotall.png`, `tukey_cold.png
 | Result | Job files | Notebook |
 |---|---|---|
 | TMCDR, ranking | `jobs_shared_per_learning_rate.txt`, then `jobs_methods_per_learning_rate.txt` | `tmcdr_reproduction_table.ipynb` |
-| 99/499/999 negatives | `jobs_sampled_negatives.txt` | `sampled_negatives_table.py` |
 | PTUPCDR and SSCDR | `jobs_ptupcdr_rerun_{base,sscdr}.txt` with `ptupcdr_array.sh` | `ptupcdr_rerun_table.ipynb` |
 | DMCDR | `jobs_rating_reproduction{,_seeds}.txt`, `reproductions/dmcdr_official/` | `dmcdr_reproduction_table.ipynb` |
 | SetCDR | `jobs_rating_reproduction_setboth{,_seeds}.txt` | `setcdr_reproduction_table.ipynb` |
@@ -103,4 +102,3 @@ Tukey figures in Overleaf: `tukey_all.png` = `tukeyplotall.png`, `tukey_cold.png
 - nDCG uses Järvelin's discount, 1 / max(1, log2(rank)), also for early stopping.
 - CDR models use dot product, SSCDR uses cosine.
 - Bridge ablation arms use the old nDCG, so compare them with each other, not with "all".
-- `jobs_amazon2023_10y.txt`, `_dmcdr`, `_setcdr`, `_sscdr*`, `jobs_shared.txt` and `jobs_methods.txt` are older runs, not in the thesis.

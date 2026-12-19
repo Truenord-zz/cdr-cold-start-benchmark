@@ -30,8 +30,5 @@ python preprocessing/4_adapt_old_tasks.py --old-folder data/legacy/data_amazon20
 
 The `split_summary.csv` from the legacy script has other columns than the one from `2_preprocessing.py`, for example no "test users removed: nothing left". `0-nDCG-Analysis.ipynb` handles both.
 
-# 0-core
-For the sensitivity check without the 5-core filter, `run_0core.sh` downloads the 0-core files and makes the tasks in `data/data_amazon2023_test1_0core/`. The checksums are in `amazon2023_0core_checksums.txt`.
-
 # amazon 2014
 `3_convert_ptupcdr_2014.py` turns PTUPCDR's preprocessed Amazon 2014 data into a task folder, so the ranking scripts can run the TMCDR reproduction on it.
