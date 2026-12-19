@@ -21,14 +21,13 @@ python preprocessing/2_preprocessing.py --years 10 --test-months 1
 This writes the 6 tasks to `data/data_amazon2023_test1/`, with `split_summary.csv` and `preprocessing_steps.csv`, which count what every filter removed.
 
 # the tasks used in the thesis
-The 10 year tasks in the thesis were made before `2_preprocessing.py` existed, with `legacy/2_preprocessing_window.py` from the first version of the project. The evaluator later expected preprocessing to remove ratings on items the user already rated and items outside the catalogue, so `4_adapt_old_tasks.py` does that to the old task files:
+`2_preprocessing.py` gives the same users, train files and positive validation and test ratings as the tasks in the thesis (checked from a fresh clone on Hendrix, 19 Dec 2026). Only some negative validation and test ratings differ, and they are not used.
+
+The thesis tasks were made before `2_preprocessing.py` existed. To get them byte for byte:
 ```
 python preprocessing/legacy/2_preprocessing_window.py --years 10 --test-months 1
 python preprocessing/4_adapt_old_tasks.py --old-folder data/legacy/data_amazon2023_test1 --data data_amazon2023_test1
 ```
-`2_preprocessing.py` should give the same users and ratings, but this has not been checked file by file. To get exactly the numbers in the thesis, use the legacy commands above or the task folder from Hendrix.
-
-The `split_summary.csv` from the legacy script has other columns than the one from `2_preprocessing.py`, for example no "test users removed: nothing left". `0-nDCG-Analysis.ipynb` handles both.
 
 # amazon 2014
 `3_convert_ptupcdr_2014.py` turns PTUPCDR's preprocessed Amazon 2014 data into a task folder, so the ranking scripts can run the TMCDR reproduction on it.

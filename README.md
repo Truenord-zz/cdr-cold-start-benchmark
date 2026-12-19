@@ -43,14 +43,14 @@ bash clone_external_code.sh
 
 ## Data
 
-The thesis tasks `data/data_amazon2023_test1/` were made with the legacy script, not `2_preprocessing.py`:
-
 ```
-python preprocessing/legacy/2_preprocessing_window.py --years 10 --test-months 1
-python preprocessing/4_adapt_old_tasks.py --old-folder data/legacy/data_amazon2023_test1 --data data_amazon2023_test1
+python preprocessing/1_download.py
+python preprocessing/2_preprocessing.py --years 10 --test-months 1
 ```
 
-On Hendrix the train files in `~/tmcdr-reproduktion/data/data_amazon2023_test1/` are links to `~/cross-domain-recommender-systems/data_amazon2023_test1/`. Do not delete that folder.
+This makes `data/data_amazon2023_test1/`. Checked on Hendrix from a fresh clone on 19 Dec 2026: the train files and user files are identical to the ones behind the thesis, and validation and test have the same positive ratings. Only some negative ratings in validation and test differ, and the evaluator does not use them.
+
+The thesis tasks themselves were made with `preprocessing/legacy/2_preprocessing_window.py` followed by `preprocessing/4_adapt_old_tasks.py`. That gives the files byte for byte, see `preprocessing/README.md`. On Hendrix their train files are links to `~/cross-domain-recommender-systems/data_amazon2023_test1/`, so do not delete that folder.
 
 Amazon 2014 is PTUPCDR's own preprocessing in `external/WSDM2022-PTUPCDR/`, copied to `data/amazon2014_ptupcdr/ready/`.
 
