@@ -15,7 +15,16 @@ pip install recbole==1.0.1 --no-deps
 bash clone_external_code.sh
 ```
 
-On Hendrix, first `module load anaconda3 && source activate recbole`.
+On Hendrix:
+
+```
+module load anaconda3
+conda create -n recbole python=3.10 -y
+source activate recbole
+pip install -r requirements.txt
+pip install recbole==1.0.1 --no-deps
+bash clone_external_code.sh
+```
 
 `data/`, `results/` and `checkpoints/` are not in git. Results are on Hendrix.
 
