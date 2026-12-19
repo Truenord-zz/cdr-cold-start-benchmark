@@ -119,13 +119,23 @@ def run_task(task_folder, result_folder, task_name, seed, methods, settings, shu
     result_suffix = ""
     if settings.get("setcdr_learning_rate") is not None:
         result_suffix = f"__lr{settings['setcdr_learning_rate']}"
+    # SetCDR with both domains in the set writes beside the source-only results instead of over them
+    if settings.get("setcdr_set_domains") == "both":
+        result_suffix = f"__setboth{result_suffix}"
     if settings.get("sscdr_learning_rate") is not None:
         result_suffix = f"__lr{settings['sscdr_learning_rate']}"
     # a reproduction run uses one learning rate for everything, so each learning rate gets its own files and checkpoints
     if settings.get("pretraining_epochs") is not None:
         result_suffix = f"__lr{settings['learning_rates'][0]}"
 
-    if all(os.path.exists(result_path(result_folder, task_name, method, seed, result_suffix)) for method in methods):
+    def results_exist(method):
+        if not os.path.exists(result_path(result_folder, task_name, method, seed, result_suffix)):
+            return False
+        if sampled_negatives is None:
+            return True
+        return os.path.exists(sampled_result_path(result_folder, task_name, method, seed, sampled_negatives, result_suffix))
+
+    if all(results_exist(method) for method in methods):
         return
 
     tuning_folder = os.path.join(result_folder, "tuning")
@@ -154,9 +164,12 @@ def run_task(task_folder, result_folder, task_name, seed, methods, settings, shu
         copy_shared_checkpoints(shared_checkpoint_folder, runner.checkpoint_folder)
 
     def save_result(method):
-        per_user_metrics = evaluate(runner.score_function(method, evaluation["catalogue_item_ids"]), evaluation)
-        per_user_metrics.to_csv(result_path(result_folder, task_name, method, seed, result_suffix), index=False)
-        print(f"{method} saved, test NDCG@10 {per_user_metrics['NDCG@10'].mean():.4f}")
+        # a rerun with 499 or 999 sampled negatives keeps the full catalogue result that is already there
+        full_result_path = result_path(result_folder, task_name, method, seed, result_suffix)
+        if not os.path.exists(full_result_path):
+            per_user_metrics = evaluate(runner.score_function(method, evaluation["catalogue_item_ids"]), evaluation)
+            per_user_metrics.to_csv(full_result_path, index=False)
+            print(f"{method} saved, test NDCG@10 {per_user_metrics['NDCG@10'].mean():.4f}")
 
         if sampled_negatives is not None: # eksperieemnt til reproduktion
             score_users = runner.score_function(method, evaluation["catalogue_item_ids"])
@@ -179,6 +192,10 @@ def settings_from_arguments(arguments):
     settings["meta_dim"] = 2 * arguments.embedding_size # same as paper does but in the code they hardcode it to 50
     if arguments.setcdr_learning_rate is not None:
         settings["setcdr_learning_rate"] = arguments.setcdr_learning_rate
+    if arguments.setcdr_set_domains == "both":
+        if not set(arguments.methods) <= {"SetCDR-P", "SetCDR-A"}:
+            raise ValueError("--setcdr-set-domains both only works with --methods SetCDR-P and/or SetCDR-A")
+        settings["setcdr_set_domains"] = "both"
     if arguments.sscdr_learning_rate is not None:
         if arguments.methods != ["SSCDR"]:
             raise ValueError("--sscdr-learning-rate only works with --methods SSCDR")
@@ -205,6 +222,8 @@ def main():
     parser.add_argument("--sampled-negatives", type=int)
     # SetCDR is slow select_setcdr_learning_rate.py picks the best
     parser.add_argument("--setcdr-learning-rate", type=float)
+    # "both" also puts the user's target history in the set, like in the paper
+    parser.add_argument("--setcdr-set-domains", choices=["source", "both"], default="source")
     parser.add_argument("--sscdr-learning-rate", type=float)
     parser.add_argument("--pretraining-epochs", type=int)
     parser.add_argument("--minimum-bridge-ratings", type=int)

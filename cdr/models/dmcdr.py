@@ -224,7 +224,7 @@ class DMCDRModel(nn.Module):
             predicted_user_vectors = self.predict_clean_user_vectors(noisy_user_vectors, guidance, steps)
 
             # paper actually weights each step by alpha_cumulative_previous / (2 * variance)
-            # TODO maybe change?
+            # here every step has the same weight
             diffusion_loss = F.mse_loss(predicted_user_vectors, clean_user_vectors)
 
             # the code uses at most 20 target ratings per user, we use all of them

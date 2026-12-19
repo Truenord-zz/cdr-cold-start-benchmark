@@ -163,8 +163,5 @@ class SetCDRModelA(SetCDRModelP):
                     settings.get("setcdr_dropout", 0.0),
                     settings.setdefault("setcdr_loss", "bce"))
         model.runner = runner
-        # one checkpoint per learning rate, so jobs with different learning rates do not share a checkpoint file
-        chosen_learning_rate = settings.get("setcdr_learning_rate")
-        if chosen_learning_rate is not None:
-            model.stage_name = f"{cls.stage_name} lr{chosen_learning_rate}"
+        model.stage_name = cls.checkpoint_stage_name(settings)
         return model.to(runner.device)

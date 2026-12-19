@@ -1,3 +1,5 @@
+"""Turns the raw Amazon 2023 files into the task folders.
+A lot of the file only supports smaller local runs, such as sampling users and running the five core filter again."""
 import argparse
 import json
 import os
@@ -13,7 +15,6 @@ from cdr.config import HISTORY_LENGTH, RAW_AMAZON_DIRECTORY, task_directory
 AMAZON_DIRECTORY = RAW_AMAZON_DIRECTORY
 OUTPUT_DIRECTORY = task_directory("data_amazon2023")
 
-""" alot of the file is just supporting smaller runs for local sampling, such as five core filter etc"""
 
 # configuration
 data_end = "2023-01-01"
@@ -98,7 +99,6 @@ def binary_label(ratings):
 def positives(ratings):
     return ratings[ratings["y"] == 1]
 
-# todo trim
 def ratings_counted_for_segments(ratings):
     return positives(ratings)
 

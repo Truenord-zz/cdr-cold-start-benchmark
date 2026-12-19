@@ -1,12 +1,10 @@
+"""Downloads the Amazon 2023 rating files and checks their sha256, so everyone gets the same files."""
 import argparse
 import hashlib
 import os
 import sys
 import urllib.request
 
-"""This file downloads dataset and uses a checksum so you can reproduce it
-    Its very useful for reproducability
-"""
 #absolute paths are neccesary for macbooks
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(REPO_ROOT)

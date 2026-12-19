@@ -1,7 +1,7 @@
 # External code
-We use recbole and PTUPCDRs official codebase.
+We use RecBole, PTUPCDR's official code and DMCDR's official code.
 
-use this shell to clone it `clone_external_code.sh`
+Clone them with `clone_external_code.sh`. It checks out the same commits as in the thesis.
 
 ## Setup
 From the repo root:
@@ -13,5 +13,5 @@ bash clone_external_code.sh
 
 NEVER change anything in `external/`.
 
-If something has to work differently, its changed in our own code.
+If something has to work differently, it is changed in our own code.
 See what `SparseLightGCN` in `train_baselines.py` does with RecBole's LightGCN.

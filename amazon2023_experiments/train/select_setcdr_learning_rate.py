@@ -23,8 +23,9 @@ from cdr.config import result_directory
 # same shared learning rate grid
 default_learning_rates = [0.001, 0.005, 0.01, 0.05]
 
-def validation_score(result_folder, task_name, method, seed, learning_rate):
-    settings_path = os.path.join(result_folder, "tuning", f"{task_name}__CDR__{method}__seed{seed}__lr{learning_rate}__settings.csv")
+def validation_score(result_folder, task_name, method, seed, learning_rate, set_suffix):
+    settings_path = os.path.join(result_folder, "tuning",
+                                 f"{task_name}__CDR__{method}__seed{seed}{set_suffix}__lr{learning_rate}__settings.csv")
     if not os.path.exists(settings_path):
         return None
     setting_table = pd.read_csv(settings_path)
@@ -38,15 +39,19 @@ def main():
     parser.add_argument("--task", required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--method", required=True)
-    parser.add_argument("--learning-rates", type=float, nargs="+", default=default_learning_rates) # fordi vi også vil kører i reproduktion uden tuning
+    parser.add_argument("--learning-rates", type=float, nargs="+", default=default_learning_rates) # so the reproduction can also run without tuning
+    # SetCDR runs with both domains in the set have __setboth before the learning rate in their file names
+    parser.add_argument("--set-domains", choices=["source", "both"], default="source")
     arguments = parser.parse_args()
 
     result_folder = result_directory(arguments.data, arguments.embedding_size)
-    name = f"{arguments.task}__{arguments.method}__cross__seed{arguments.seed}"
+    set_suffix = "__setboth" if arguments.set_domains == "both" else ""
+    name = f"{arguments.task}__{arguments.method}__cross__seed{arguments.seed}{set_suffix}"
 
     scores = {}
     for learning_rate in arguments.learning_rates:
-        score = validation_score(result_folder, arguments.task, arguments.method, arguments.seed, learning_rate)
+        score = validation_score(result_folder, arguments.task, arguments.method, arguments.seed, learning_rate,
+                                 set_suffix)
         if score is None:
             raise FileNotFoundError(f"learning rate {learning_rate} of {name} is not done")
         scores[learning_rate] = score

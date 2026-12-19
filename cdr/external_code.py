@@ -6,6 +6,7 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXTERNAL_DIRECTORY = os.path.join(REPO_ROOT, "external")
 PTUPCDR_DIRECTORY = os.path.join(EXTERNAL_DIRECTORY, "WSDM2022-PTUPCDR")
+DMCDR_DIRECTORY = os.path.join(EXTERNAL_DIRECTORY, "DMCDR")
 
 # just error handling and adding folder to sys apth
 def add_to_python_path(folder):

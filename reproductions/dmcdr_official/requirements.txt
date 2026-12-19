@@ -1,0 +1,9 @@
+# official dmcdr code needs tensorflow, which pulls numpy 2 into the main environment, so it gets its own
+# conda create -n dmcdr-official python=3.10
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+numpy==1.23.5
+pandas==1.5.3
+tqdm==4.70.1
+ordered-set==4.1.0
+tensorflow-cpu==2.14.1

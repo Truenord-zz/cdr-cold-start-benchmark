@@ -238,6 +238,7 @@ class RankingRun:
                 best_state = copy.deepcopy(module.state_dict())
                 self.chosen_settings[stage_name] = setting
         module.load_state_dict(best_state)
+        self.save_logs()
 
     def learning_rate_settings(self):
         settings = []

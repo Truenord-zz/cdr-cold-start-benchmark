@@ -1,0 +1,144 @@
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-P --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-A --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.2 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.5 --seed 2021
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.8 --seed 2021
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-P --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-A --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.2 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.5 --seed 2022
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.8 --seed 2022
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-P --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-A --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.2 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.5 --seed 2023
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.8 --seed 2023
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 1 --test-share 0.8 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 2 --test-share 0.8 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_mapping_models.py --task 3 --test-share 0.8 --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-P --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.2 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.5 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 1 --test-share 0.8 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.2 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.5 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 2 --test-share 0.8 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.2 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.5 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_setcdr.py --task 3 --test-share 0.8 --model SetCDR-A --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 1 --test-share 0.8 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 2 --test-share 0.8 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.2 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.5 --seed 2024
+python -u rating_reproduction/train_dmcdr.py --task 3 --test-share 0.8 --seed 2024

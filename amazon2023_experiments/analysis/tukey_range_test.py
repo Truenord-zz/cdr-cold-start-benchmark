@@ -28,11 +28,10 @@ def load_per_user_scores(paths_per_model, metric="NDCG@10", segment=None):
         scores_dict[model_name] = df[metric]
 
     all_scores = pd.DataFrame(scores_dict)
-    shared_scores = all_scores.dropna() # drop users that doesnt overlap, should be 0
-    # needs refactor hard, above line i sstupid TODO            
+    shared_scores = all_scores.dropna() # drops users that are missing for a model, should be 0
     dropped_users = len(all_scores) - len(shared_scores)
     if dropped_users > 0:
-        print(f"{dropped_users} brugere blev sorteret fra, da de ikke testede alle modeller")
+        print(f"{dropped_users} users were dropped because not every model has a score for them")
         
     return shared_scores
 

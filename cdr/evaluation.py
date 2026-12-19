@@ -248,4 +248,10 @@ def popularity_scores(ratings, evaluation, device):
         return popularity_row.repeat(len(user_ids), 1)
 
     return score_users # similar to c# Func<int[], Tensor>, one call per batch of users
-    
+
+
+def catalogue_coverage(recommended_items_per_user, catalogue_size):
+    recommended_items = set()
+    for items in recommended_items_per_user.values():
+        recommended_items.update(items.tolist())
+    return len(recommended_items) / catalogue_size

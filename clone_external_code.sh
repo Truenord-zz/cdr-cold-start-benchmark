@@ -1,5 +1,5 @@
 #!/bin/bash
-# copys ptupcdr codebase into our codebase
+# copys the ptupcdr and dmcdr codebases into our codebase
 # run from root of repo: bash clone_external_code.sh
 set -e
 
@@ -16,3 +16,4 @@ clone_at_commit() {
 }
 
 clone_at_commit https://github.com/easezyc/WSDM2022-PTUPCDR.git external/WSDM2022-PTUPCDR f096fdee8cbe5ecdd7820e44f757bf1f494f49b9
+clone_at_commit https://github.com/lxd0622/DMCDR.git external/DMCDR c774615b7fc8b9c3701c632aa9b9a9a0f1cb8d94

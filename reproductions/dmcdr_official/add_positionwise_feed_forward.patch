@@ -1,0 +1,28 @@
+diff --git a/diffusion_model.py b/diffusion_model.py
+index 21334b8..fe38e3c 100644
+--- a/diffusion_model.py
++++ b/diffusion_model.py
+@@ -115,6 +115,23 @@ class SelfAttentionPooling(nn.Module):
+         return output
+         
+ 
++class PositionwiseFeedForward(nn.Module):
++    def __init__(self, d_in, d_hid, dropout=0.1):
++        super().__init__()
++        self.w_1 = nn.Conv1d(d_in, d_hid, 1)
++        self.w_2 = nn.Conv1d(d_hid, d_in, 1)
++        self.layer_norm = nn.LayerNorm(d_in)
++        self.dropout = nn.Dropout(dropout)
++
++    def forward(self, x):
++        residual = x
++        hidden = x.transpose(1, 2)
++        hidden = self.w_2(F.relu(self.w_1(hidden)))
++        hidden = hidden.transpose(1, 2)
++        hidden = self.dropout(hidden)
++        return self.layer_norm(hidden + residual)
++
++
+ class Tenc(nn.Module):
+     def __init__(self, hidden_size, emb_dim, dropout, diffuser_type, maxlen_source, device, num_heads=1):
+         super(Tenc, self).__init__()

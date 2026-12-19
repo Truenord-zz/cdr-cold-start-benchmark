@@ -1,0 +1,14 @@
+diff --git a/run.py b/run.py
+index e82ccd0..7b37bde 100644
+--- a/run.py
++++ b/run.py
+@@ -129,6 +129,9 @@ class Run(object):
+                 predicts.extend(pred.tolist())
+         targets = torch.tensor(targets).float()
+         predicts = torch.tensor(predicts)
++        is_real_rating = targets != 0
++        targets = targets[is_real_rating]
++        predicts = predicts[is_real_rating]
+         mae = loss(targets, predicts).item()
+         rmse = torch.sqrt(mse_loss(targets, predicts)).item()
+         return mae, rmse

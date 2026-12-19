@@ -1,3 +1,4 @@
+"""Run after tuning: picks the setting with the best validation NDCG@10 and copies its test file."""
 import argparse
 import os
 import shutil
@@ -9,7 +10,6 @@ sys.path.append(REPO_ROOT)
 
 from cdr.config import result_directory
 
-"""After tuning we run this"""
 def select_best(result_folder, task_name, model_name, domains, seed, number_of_settings):
     tuning_folder = os.path.join(result_folder, "tuning")
     name = f"{task_name}__{model_name}__{domains}__seed{seed}"

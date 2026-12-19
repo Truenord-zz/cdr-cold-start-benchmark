@@ -10,6 +10,7 @@ from cdr.models.setcdr_a import SetCDRModelA
 
 from cdr.models.tmcdr import TmcdrModel
 from cdr.models.dmcdr import DMCDRModel
+from cdr.models.dmcdr_official import DMCDROfficialModel
 
 CDR_MODELS = {
     "EMCDR": EmcdrModel,
@@ -20,4 +21,5 @@ CDR_MODELS = {
     "SetCDR-A": SetCDRModelA.FromRunner,
     "TMCDR": TmcdrModel,
     "DMCDR": DMCDRModel,
+    "DMCDR-official": DMCDROfficialModel,
 }

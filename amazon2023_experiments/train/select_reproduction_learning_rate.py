@@ -50,7 +50,7 @@ def main():
     arguments = parser.parse_args()
 
     result_folder = result_directory(arguments.data, arguments.embedding_size)
-    domains = "target" if arguments.method == "MF-BCE" else "cross" # todo tilføj single comain kategori 
+    domains = "target" if arguments.method == "MF-BCE" else "cross"
     name = f"{arguments.task}__{arguments.method}__{domains}__seed{arguments.seed}"
 
     scores = {}

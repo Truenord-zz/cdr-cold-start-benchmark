@@ -380,7 +380,7 @@ def main():
     parser.add_argument("--setting", type=int)
     parser.add_argument("--data", required=True)
     parser.add_argument("--embedding-size", type=int)
-    parser.add_argument("--shuffle-seed", type=int) # fjern igen todo
+    parser.add_argument("--shuffle-seed", type=int) # shuffles the target training data first, for the shuffle experiment
     parser.add_argument("--sampled-negatives", type=int)
     arguments = parser.parse_args()
 

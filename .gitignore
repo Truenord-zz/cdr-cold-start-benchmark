@@ -11,3 +11,7 @@ __pycache__/
 
 .DS_Store
 Thumbs.db
+logs/
+log/
+log_tensorboard/
+*.bundle
