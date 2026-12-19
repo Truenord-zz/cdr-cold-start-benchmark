@@ -50,6 +50,8 @@ python preprocessing/legacy/2_preprocessing_window.py --years 10 --test-months 1
 python preprocessing/4_adapt_old_tasks.py --old-folder data/legacy/data_amazon2023_test1 --data data_amazon2023_test1
 ```
 
+On Hendrix the train files in `~/tmcdr-reproduktion/data/data_amazon2023_test1/` are links to `~/cross-domain-recommender-systems/data_amazon2023_test1/`. Do not delete that folder.
+
 Amazon 2014 is PTUPCDR's own preprocessing in `external/WSDM2022-PTUPCDR/`, copied to `data/amazon2014_ptupcdr/ready/`.
 
 ## Cluster
