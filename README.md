@@ -39,7 +39,6 @@ bash clone_external_code.sh
 | `rating_reproduction/` | Rating reproductions on Amazon 2014 |
 | `reproductions/` | Reproduction tables, official DMCDR run |
 | `jobs/` | Slurm job files, one run per line |
-| `tests/` | Test of sampled evaluation, before/after comparison |
 | `external/` | Cloned code, never changed |
 
 ## Data
